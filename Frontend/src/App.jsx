@@ -71,22 +71,27 @@ export default () => {
   }
 
   return (
-    <Router
-      basename={config.BASENAME}
-      future={{
-        v7_startTransition: true,
-        v7_relativeSplatPath: true,
-      }}
-    >
-      <Routes>
-        {trackedRoutes.map((route, index) => (
-          <Route
-            key={index}
-            path={route.path}
-            element={<RouteElement Tracked={route.Tracked} />}
-          />
-        ))}
-      </Routes>
+    <Router basename={config.BASENAME}>
+      <div style={{ padding: 40 }}>Router Works</div>
     </Router>
   );
+  // return (
+  //   <Router
+  //     basename={config.BASENAME}
+  //     future={{
+  //       v7_startTransition: true,
+  //       v7_relativeSplatPath: true,
+  //     }}
+  //   >
+  //     <Routes>
+  //       {trackedRoutes.map((route, index) => (
+  //         <Route
+  //           key={index}
+  //           path={route.path}
+  //           element={<RouteElement Tracked={route.Tracked} />}
+  //         />
+  //       ))}
+  //     </Routes>
+  //   </Router>
+  // );
 };
