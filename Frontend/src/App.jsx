@@ -70,9 +70,20 @@ export default () => {
     );
   }
   return (
-    <Router>
+    <Router
+      future={{
+        v7_startTransition: true,
+        v7_relativeSplatPath: true,
+      }}
+    >
       <Routes>
-        <Route path="/" element={<h1>Router Works!</h1>} />
+        {trackedRoutes.map((route, index) => (
+          <Route
+            key={index}
+            path={route.path}
+            element={<RouteElement Tracked={route.Tracked} />}
+          />
+        ))}
       </Routes>
     </Router>
   );
