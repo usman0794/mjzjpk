@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", sans-serif;
+}
+
+.font-nunito {
+    font-family: 'Nunito', sans-serif !important;
+}
+
+.font-nunito * {
+    font-family: inherit;
+}
+
+@keyframes liquid-morph {
+    0%, 100% {
+        border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    33% {
+        border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%;
+        transform: translate(15px, -20px) scale(1.05) rotate(120deg);
+    }
+    66% {
+        border-radius: 30% 70% 70% 30% / 49% 60% 40% 51%;
+        transform: translate(-15px, 20px) scale(0.9) rotate(240deg);
+    }
+}
+
+.animate-liquid-morph {
+    animation: liquid-morph 8s ease-in-out infinite;
+}
+
+@keyframes voice-jitter {
+    0%, 100% {
+        height: 8px;
+        opacity: 0.3;
+    }
+    50% {
+        height: 32px;
+        opacity: 0.8;
+    }
+}
+
+.animate-voice-jitter {
+    animation: voice-jitter 0.8s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% {
+        height: 8px;
+        transform: scaleY(1);
+    }
+    50% {
+        height: 24px;
+        transform: scaleY(1.2);
+    }
+}
+
+.animate-wave {
+    animation: wave 1s ease-in-out infinite;
+}
+
+@keyframes fade-out {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.animate-out.fade-out {
+    animation: fade-out 0.8s ease-in-out forwards;
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 20s linear infinite;
+}
+

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables -- NEVER commit real .env files
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# Build output
+dist/
+build/
+.vite/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Uploads (local storage provider)
+uploads/
+
+# Coverage
+coverage/
+.nyc_output/
+
+
+# Uploads - ignore contents, keep folder structure
+Backend/public/uploads/*
+!Backend/public/uploads/.gitkeep
+
+auto_zipper.py
+Mjzj.zip

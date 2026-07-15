@@ -1,0 +1,47 @@
+/* SupportPage.css */
+
+.support-page-wrapper {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.support-hero {
+  border-bottom: 4px solid #0056b3;
+}
+
+.support-contact-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.support-contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}
+
+.support-icon-wrapper {
+  flex-shrink: 0;
+}
+
+.bg-soft-primary {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.bg-soft-success {
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.bg-soft-info {
+  background-color: rgba(23, 162, 184, 0.1);
+}
+
+.bg-soft-warning {
+  background-color: rgba(255, 193, 7, 0.1);
+}
+
+.faq-container .card {
+  transition: all 0.2s ease;
+}
+
+.faq-container .card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+}

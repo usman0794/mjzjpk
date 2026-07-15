@@ -1,0 +1,29 @@
+{
+  "name": "mjzjpk-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MjzjPk backend -- REST API for scam/incident reporting (Express + MongoDB).",
+  "main": "app.js",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.5.0",
+    "morgan": "^1.11.0",
+    "multer": "^2.2.0"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "start:dev": "nodemon app.js",
+    "postinstall": "node -e \"const fs=require('fs'); try{if(!fs.existsSync('.env') && fs.existsSync('.env.example')){fs.copyFileSync('.env.example','.env'); console.log('[postinstall] Created .env from .env.example (edit it with your real values before running in production).');}}catch(e){}\""
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

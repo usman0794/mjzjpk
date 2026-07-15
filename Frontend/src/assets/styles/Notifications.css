@@ -1,0 +1,69 @@
+/* =========================================
+   Notifications View Styles
+   ========================================= */
+
+/* --- Table Layout --- */
+.notif-table {
+  color: #868e96 !important;
+}
+.notif-th {
+  font-weight: 600;
+  padding: 1rem 1.5rem;
+}
+.notif-th-action {
+  padding: 1rem 1.5rem;
+}
+.notif-td {
+  padding: 1.2rem 1.5rem;
+  vertical-align: middle;
+}
+.notif-td-desc {
+  padding: 1.2rem 1.5rem;
+  vertical-align: middle;
+  max-width: 400px;
+}
+.notif-td-date {
+  padding: 1.2rem 1.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.notif-td-action {
+  padding: 1.2rem 1.5rem;
+  vertical-align: middle;
+}
+
+.notif-date {
+  color: #3d5170;
+}
+
+.notif-time {
+  color: #3d5170;
+  opacity: 0.75;
+}
+
+/* --- Buttons --- */
+.notif-delete-btn {
+  padding: 0.4rem 0.8rem;
+  font-weight: 500;
+}
+.notif-delete-btn-mobile {
+  padding: 0.5rem;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.notif-delete-icon {
+  font-size: 1.1rem;
+}
+
+/* --- Mobile Card Layout --- */
+.notif-card-mobile {
+  border-radius: 10px;
+}
+.notif-card-id {
+  color: #868e96 !important;
+}
+.notif-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #868e96 !important;
+}

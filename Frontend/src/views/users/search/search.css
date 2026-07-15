@@ -1,0 +1,307 @@
+/* search.css */
+
+.search-page {
+  transition: all 0.4s ease-in-out;
+}
+
+.search-hero-container {
+  transition: all 0.4s ease-in-out;
+  transform: translateY(0);
+}
+.search-hero-container.active {
+  padding-top: 20px;
+}
+
+.search-results-container {
+  transition: all 0.4s ease-in-out;
+  padding-bottom: 50px;
+}
+.search-results-container.visible {
+  opacity: 1;
+  visibility: visible;
+  margin-top: -60px;
+}
+.search-results-container.hidden {
+  opacity: 0;
+  visibility: hidden;
+  margin-top: 20px;
+}
+
+.results-count-title {
+  color: #3d5170;
+}
+.results-count-badge {
+  background-color: #eef2ff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+}
+.dropdown-sort-icon {
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+.view-mode-btn {
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+}
+.view-mode-icon {
+  font-size: 1.2rem;
+}
+
+.search-result-card {
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(138, 149, 165, 0.15);
+}
+.avatar-circle {
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 1.4rem;
+}
+.result-status-badge {
+  border-radius: 20px;
+  padding: 0.3rem 0.8rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.result-status-badge.blacklisted {
+  background-color: transparent;
+  color: #c32227;
+  border: 1px solid #c32227;
+}
+.result-status-badge.approved {
+  background-color: transparent;
+  color: #25D366;
+  border: 1px solid #25D366;
+}
+.result-role-badge {
+  border-radius: 20px;
+  padding: 0.4rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.result-contact-info {
+  font-size: 0.95rem;
+}
+.result-contact-icon {
+  font-size: 1.1rem;
+}
+.result-arrow-icon {
+  font-size: 1.3rem;
+  transition: transform 0.2s;
+}
+.result-arrow-icon:hover {
+  transform: translateX(5px);
+}
+
+/* SearchHero CSS */
+.search-hero {
+  transition: padding 0.5s ease-in-out, min-height 0.5s ease-in-out, margin 0.5s ease-in-out;
+}
+.search-hero.active {
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -40px;
+  min-height: auto;
+}
+
+.search-hero-old-heading {
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 0;
+}
+.search-hero-old-heading.hidden {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-20px);
+}
+.search-hero-old-heading.visible {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.search-hero-subtext-constrained {
+  max-width: 500px;
+}
+
+.search-hero-new-heading {
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.search-hero-new-heading.hidden {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  margin-bottom: 0;
+}
+.search-hero-new-heading.visible {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 1rem;
+}
+.search-hero-new-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #3d5170;
+  margin-bottom: 0.5rem;
+}
+.search-hero-new-title-accent {
+  color: #3d72fe;
+}
+.search-hero-new-subtext {
+  color: #868e96;
+  font-size: 1.05rem;
+  max-width: 400px;
+  margin-bottom: 1rem;
+}
+
+.search-hero-form {
+  position: relative;
+  z-index: 1050;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(0);
+}
+.search-hero-input-wrapper {
+  border-radius: 50px;
+  padding: 5px;
+  display: flex;
+}
+.search-hero-input-icon {
+  font-size: 1.2rem;
+}
+.search-hero-input-field {
+  font-size: 1rem;
+  color: #3d5170;
+}
+.search-hero-filter-btn {
+  height: 100%;
+  transition: all 0.2s;
+}
+.search-hero-filter-icon {
+  font-size: 1.1rem;
+}
+.search-hero-filter-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.search-hero-filter-arrow {
+  font-size: 1.2rem;
+}
+.search-hero-filter-menu {
+  z-index: 1050;
+  border-radius: 12px;
+  min-width: 100px;
+}
+.search-hero-submit-btn {
+  border-radius: 50px;
+  background: linear-gradient(135deg, #4a6bff, #9b51e0);
+  border: none;
+  box-shadow: 0 4px 15px rgba(74, 107, 255, 0.3);
+}
+.search-hero-submit-icon {
+  font-size: 1rem;
+}
+
+.search-hero-report-prompt-container {
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.search-hero-report-prompt-container.hidden {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  margin-top: 0;
+}
+.search-hero-report-prompt-container.visible {
+  max-height: 100px;
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 1.5rem;
+}
+.search-hero-report-prompt-box {
+  display: inline-flex;
+  width: 100%;
+}
+.search-hero-report-icon-bg {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3d72fe 0%, #4a6bff 100%);
+}
+.search-hero-report-icon {
+  font-size: 1.1rem;
+}
+.search-hero-report-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.search-hero-report-link {
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.search-hero-report-link-icon {
+  font-size: 1rem;
+}
+
+.search-hero-visual-container {
+  position: relative;
+  min-height: 350px;
+}
+.search-hero-visual-img-wrapper {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
+}
+.search-hero-visual-img-wrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.search-hero-visual-img-inner {
+  height: 100%;
+}
+.search-hero-visual-img {
+  width: 120%;
+  max-width: 800px;
+  transform: scale(1.25) translate(20px, 30px);
+  height: auto;
+  object-fit: contain;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Dynamic field rows (added for full search display) ─────────────────── */
+.sr-field {
+  min-width: 0;
+}
+.sr-field__icon {
+  font-size: 15px;
+  margin-top: 3px;
+  line-height: 1;
+}
+.sr-field__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+  color: #adb5bd;
+}
+.sr-field__value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3d5170;
+  max-width: 100%;
+}
+.sr-field__value.text-primary {
+  color: #3d72fe !important;
+}

@@ -1,0 +1,150 @@
+/* =========================================
+   Help View Styles
+   ========================================= */
+
+/* --- Timeline Layout --- */
+.premium-timeline {
+  position: relative;
+}
+.premium-timeline::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  bottom: 30px;
+  left: 21px;
+  width: 3px;
+  background: linear-gradient(to bottom, #007bff, #ffb400, #17c671);
+  border-radius: 4px;
+  opacity: 0.25;
+  z-index: 1;
+}
+.timeline-step {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.timeline-step:hover {
+  transform: translateX(12px);
+}
+.timeline-icon-container {
+  position: relative;
+  z-index: 2;
+}
+.timeline-icon-wrapper {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+  width: 45px;
+  height: 45px;
+}
+.timeline-step:hover .timeline-icon-wrapper {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+.timeline-icon {
+  font-size: 1.3rem;
+}
+
+/* --- Typography --- */
+.help-title-bold {
+  font-weight: 700;
+  color: #2c3e50;
+}
+.help-title-semi {
+  font-weight: 600;
+  color: #2c3e50;
+}
+.help-title-white {
+  font-weight: 600;
+}
+.help-desc-timeline {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 95%;
+}
+.help-desc-platform {
+  opacity: 0.9;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.help-desc-action {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* --- Cards --- */
+.help-card-rounded {
+  border-radius: 20px;
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 45px 0 rgba(31, 38, 135, 0.1);
+}
+.premium-gradient-card {
+  background: linear-gradient(135deg, #007bff 0%, #00b8d8 100%);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  border: none;
+}
+.premium-gradient-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 184, 216, 0.3);
+}
+.premium-gradient-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+  transform: rotate(30deg);
+  pointer-events: none;
+}
+
+/* --- Badges and Icons --- */
+.step-badge {
+  padding: 0.3em 0.6em;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+.platform-icon-box {
+  padding: 15px;
+}
+.platform-icon {
+  font-size: 2rem;
+}
+.action-icon {
+  font-size: 2.5rem;
+}
+.btn-icon-align {
+  vertical-align: bottom;
+}
+
+/* --- Buttons --- */
+.pulse-btn {
+  animation: pulse-animation 2.5s infinite;
+  background: linear-gradient(135deg, #17c671 0%, #119e5a 100%);
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px;
+}
+.pulse-btn:hover {
+  background: linear-gradient(135deg, #119e5a 0%, #0d7a46 100%);
+  transform: scale(1.05);
+}
+@keyframes pulse-animation {
+  0% { box-shadow: 0 0 0 0 rgba(23, 198, 113, 0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(23, 198, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(23, 198, 113, 0); }
+}

@@ -1,0 +1,2035 @@
+/* ------------------------------------------------------------------ */
+/* Material Icons font-display fix                                    */
+/* ------------------------------------------------------------------ */
+/* The "material-icons/iconfont/filled.css" package ships its
+   @font-face with `font-display: block`. That tells the browser to
+   render nothing (or a fallback glyph box, depending on the browser)
+   for up to ~3s while the icon font downloads, then swap in the real
+   glyph once it's ready. On a slow connection, a hard refresh, or a
+   screenshot taken right as the page mounts, nav icons like
+   "Transactions" can briefly show as an empty checkbox/square instead
+   of their icon while the rest of the icons (already cached from an
+   earlier paint) look fine -- this is a font-loading race, not a
+   missing icon or bad classname.
+
+   Re-declaring the same @font-face here with `font-display: swap`
+   overrides the imported one (later rule, same specificity) so the
+   browser shows a normal fallback (invisible, no glyph box) while
+   waiting and swaps in the real icon as soon as it's ready, instead
+   of holding a visible empty box on screen. */
+@font-face {
+  font-family: "Material Icons";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("material-icons/iconfont/material-icons.woff2") format("woff2"),
+    url("material-icons/iconfont/material-icons.woff") format("woff");
+}
+
+/* ------------------------------------------------------------------ */
+/* Main navbar - single row header, never wraps to a second line       */
+/* ------------------------------------------------------------------ */
+
+.main-navbar {
+  border-bottom: 1px solid #e1e5eb;
+}
+
+.main-navbar .navbar {
+  flex-wrap: nowrap;
+  height: 64px;
+}
+
+.main-navbar__brand-link {
+  padding-left: 20px;
+  padding-right: 20px;
+  height: 100%;
+}
+
+.main-navbar__logo {
+  max-width: 25px;
+}
+
+.main-navbar__spacer {
+  flex-grow: 1;
+}
+
+.navbar-brand__text {
+  white-space: nowrap;
+  font-size: 1rem;
+  color: #3d5170;
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop nav links row (Home / Search / Report / How it Works / Resources) */
+/* Centered between logo and user actions, single row, never wraps     */
+/* ------------------------------------------------------------------ */
+
+.nav-links-row {
+  align-items: center;
+  flex-wrap: nowrap !important;
+  min-width: 0;
+}
+
+.nav-links-row__item {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-links-row__link,
+.nav-links-row__dropdown-toggle {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.65rem !important;
+  margin: 0 0.1rem;
+  color: #6c7686 !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nav-links-row__icon {
+  font-size: 1.05rem;
+  margin-right: 0.3rem;
+  line-height: 1;
+}
+
+.nav-links-row__link:hover,
+.nav-links-row__dropdown-toggle:hover {
+  color: #007bff !important;
+  background-color: #f2f6fc;
+  text-decoration: none;
+}
+
+.nav-links-row__item--active .nav-links-row__link {
+  color: #007bff !important;
+  background-color: #eaf2ff;
+  font-weight: 600;
+}
+
+/* Between lg (992px) and xl (1200px) the row is tightest: compress further */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-brand__text {
+    font-size: 0.9rem;
+  }
+
+  .nav-links-row__link,
+  .nav-links-row__dropdown-toggle {
+    padding: 0.5rem 0.45rem !important;
+    font-size: 0.8rem;
+  }
+
+  .nav-links-row__icon {
+    margin-right: 0.2rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Guest navbar buttons (Login / Sign Up) - matched to design spec     */
+/* ------------------------------------------------------------------ */
+
+.guest-actions {
+  gap: 0.5rem;
+}
+
+.guest-actions__login,
+.guest-actions__signup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.3rem 0.85rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+              color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Outline Login button */
+.guest-actions__login {
+  color: #007bff !important;
+  border: 1.5px solid #007bff !important;
+  background-color: transparent !important;
+}
+
+.guest-actions__login:hover,
+.guest-actions__login:focus {
+  background-color: #007bff !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+/* Solid blue Sign Up button */
+.guest-actions__signup {
+  background-color: #007bff !important;
+  border: 1.5px solid #007bff !important;
+  color: #fff !important;
+}
+
+.guest-actions__signup:hover,
+.guest-actions__signup:focus {
+  background-color: #0069d9 !important;
+  border-color: #0062cc !important;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+/* Person icon inside buttons */
+.guest-actions__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  vertical-align: text-bottom;
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile / tablet header spacing - tighter left/right gap             */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 991.98px) {
+  .main-navbar .notifications {
+    margin-right: 0.4rem !important;
+  }
+
+  .main-navbar .dropdown-toggle.text-nowrap {
+    padding-left: 0.4rem !important;
+    padding-right: 0.15rem !important;
+  }
+}
+
+/* On narrow phones, shrink the project name so logo + name + icons never wrap */
+@media (max-width: 400px) {
+  .navbar-brand__text {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .navbar-brand__text {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile bottom navigation                                            */
+/* ------------------------------------------------------------------ */
+
+.mobile-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  /* min-height (not height) so the safe-area padding below adds to the
+     bar's total footprint on notched/gesture-nav phones, instead of
+     squeezing the icons/labels into a fixed 64px box. */
+  min-height: 64px;
+  background-color: #ffffff;
+  border-top: 1px solid #e1e5eb;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* Left group and right group are forced to equal width, so whatever
+   space is left in the middle for the FAB slot is always centered
+   in the viewport - true centering, not dependent on label widths. */
+.mobile-bottom-nav__group {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mobile-bottom-nav__fab-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 64px;
+}
+
+.mobile-bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #a3aab8;
+  font-size: 0.7rem;
+  text-decoration: none;
+  line-height: 1.3;
+}
+
+.mobile-bottom-nav__item:hover,
+.mobile-bottom-nav__item:focus {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.mobile-bottom-nav__item .material-icons {
+  font-size: 1.4rem;
+  margin-bottom: 2px;
+}
+
+.mobile-bottom-nav__item--active {
+  color: #007bff;
+}
+
+.mobile-bottom-nav__fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #007bff;
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.mobile-bottom-nav__fab:hover,
+.mobile-bottom-nav__fab:focus {
+  color: #ffffff;
+  text-decoration: none;
+  background-color: #006fe6;
+}
+
+.mobile-bottom-nav__fab .material-icons {
+  font-size: 1.75rem;
+}
+
+/* Keep page content from being hidden behind the fixed bottom nav on mobile.
+   Must match (or exceed) the bottom nav's real rendered height, which is
+   64px plus the device's safe-area inset (home-indicator / gesture-nav
+   phones) -- a plain 64px here left the last item clipped/unreachable on
+   those devices. The extra 16px is breathing room so the last card isn't
+   flush against the bar. */
+@media (max-width: 991.98px) {
+  .main-content {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Search page                                                         */
+/* ------------------------------------------------------------------ */
+
+/* Search bar: relies entirely on the existing seamless InputGroup /
+   FormInput styling from the theme; only the icon color and meta text
+   spacing need a small nudge here. */
+.search-bar__input-group .material-icons {
+  color: #b6bfcb;
+}
+
+.search-bar__clear {
+  cursor: pointer;
+  border: none !important;
+  background: transparent !important;
+}
+
+.search-bar__clear .material-icons {
+  font-size: 1.1rem;
+}
+
+.search-bar__meta {
+  font-size: 0.8rem;
+}
+
+/* Filter chips: Button + Badge already carry the theme's pill/primary
+   styling; only the badge needs a lighter treatment when its parent
+   button isn't the active filter, so counts don't compete visually
+   with the label. */
+.search-filters__count {
+  background-color: #f2f6fc;
+  color: #6c7686;
+  font-weight: 600;
+}
+
+.search-filters__count--active {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Result cards */
+.search-result-card {
+  transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.search-result-card:hover {
+  transform: translateY(-2px);
+}
+
+.search-result-card__type-inline {
+  text-transform: uppercase;
+}
+
+.search-result-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.8125rem;
+  height: 2.8125rem;
+  border-radius: 0.625rem;
+  color: #ffffff;
+}
+
+.search-result-card__icon .material-icons {
+  font-size: 1.4rem;
+}
+
+.search-result-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-result-card__excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+.search-result-card__meta-primary {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #3d5170;
+}
+
+.min-width-0 {
+  min-width: 0;
+}
+
+/* Empty state */
+.search-empty-state__icon {
+  font-size: 3rem;
+  color: #c7cedb;
+}
+
+/* Loading state */
+.search-loading .spinner-border {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* ==========================================================================
+   Search page — trust/verify hero + recently verified reports
+   ========================================================================== */
+
+
+.search-hero {
+  padding: 4rem 0 3.5rem;
+}
+
+.search-hero__copy {
+  padding-right: 1rem;
+}
+
+.search-hero__trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid #c3d9ff;
+  border-radius: 50px;
+  color: #007bff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #f0f5ff;
+  margin-bottom: 1.25rem;
+}
+
+.search-hero__trust-badge i.material-icons {
+  font-size: 0.9375rem;
+}
+
+.search-hero__heading {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #212b3d;
+  margin-bottom: 1rem;
+}
+
+.search-hero__heading-accent {
+  color: #007bff;
+}
+
+.search-hero__subtext {
+  color: #818ea3;
+  font-size: 0.9375rem;
+  max-width: 30rem;
+  margin-bottom: 1.75rem;
+}
+
+.search-hero__form {
+  margin-bottom: 1rem;
+}
+
+.search-hero__input-wrapper {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #e1e5eb;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0;
+  box-shadow: 0 0.25rem 0.625rem rgba(90, 97, 105, 0.12);
+  transition: all 0.3s ease;
+  max-width: 38rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-hero__input-wrapper:focus-within {
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 123, 255, 0.15);
+  border-color: #007bff;
+}
+
+.search-hero__input {
+  flex-grow: 1;
+}
+
+.search-hero__input:focus {
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.search-hero__filter-btn {
+  background: #f8f9fa !important;
+  border-color: #e1e5eb !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-hero__filter-btn:hover {
+  background: #e9ecef !important;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatBadge {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.search-hero__copy>* {
+  animation: fadeInUp 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.search-hero__trust-badge {
+  animation: floatBadge 3s ease-in-out infinite !important;
+  opacity: 1 !important;
+}
+
+.search-hero__copy h1 {
+  animation-delay: 0.1s;
+}
+
+.search-hero__copy p {
+  animation-delay: 0.2s;
+}
+
+.search-hero__copy form {
+  animation-delay: 0.3s;
+}
+
+.search-hero__copy .search-hero__popular {
+  animation-delay: 0.4s;
+}
+
+.search-hero__popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.search-hero__popular-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #a8aeb4;
+  margin-right: 0.25rem;
+}
+
+.search-hero__tag {
+  border: 1px solid #e1e5eb;
+  background: #fff;
+  border-radius: 50px;
+  padding: 0.3125rem 0.875rem;
+  font-size: 0.75rem;
+  color: #5a6169;
+  cursor: pointer;
+  transition: all 150ms ease-in-out;
+}
+
+.search-hero__tag:hover {
+  border-color: #007bff;
+  color: #007bff;
+}
+
+.search-hero__visual {
+  position: relative;
+  min-height: 22rem;
+}
+
+.search-hero__visual-inner {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  height: 22rem;
+  margin: 0 auto;
+}
+
+.search-hero__shield {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 9rem;
+  filter: drop-shadow(0 0 2.5rem rgba(0, 123, 255, 0.3));
+}
+
+.search-hero__shield-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.search-hero__stat-card {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #eef0f3;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.9375rem 1.875rem rgba(90, 97, 105, 0.1);
+  padding: 0.875rem 1.125rem;
+  min-width: 9.5rem;
+}
+
+.search-hero__stat-card--reports {
+  top: 0;
+  left: 0.5rem;
+}
+
+.search-hero__stat-card--users {
+  top: 0;
+  right: 0.5rem;
+}
+
+.search-hero__stat-card--countries {
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.search-hero__stat-label {
+  display: block;
+  font-size: 0.6875rem;
+  color: #a8aeb4;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.search-hero__stat-value {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212b3d;
+}
+
+.search-hero__stat-value--blue {
+  color: #007bff;
+}
+
+.search-hero__stat-value i.material-icons {
+  font-size: 1.0625rem;
+  color: #007bff;
+}
+
+.search-hero__stat-sparkline {
+  width: 2.8125rem;
+  height: 1.125rem;
+}
+
+.search-hero__stat-globe {
+  color: #00b8d8 !important;
+}
+
+.search-page__reports {
+  background-color: #f5f6f8;
+  padding: 2.75rem 0 3.5rem;
+}
+
+.search-page__reports-title {
+  font-weight: 600;
+  color: #212b3d;
+}
+
+.search-page__view-all.btn {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 50px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.4375rem 1rem;
+}
+
+.search-page__view-all.btn i.material-icons {
+  font-size: 1.0625rem;
+  margin-left: 0.125rem;
+}
+
+.verified-report-card .card-body {
+  padding: 1.25rem;
+}
+
+.verified-report-card__avatar-wrapper {
+  display: flex;
+}
+
+.verified-report-card__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.verified-report-card__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #eceeef;
+  color: #a8aeb4;
+}
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  align-self: flex-start;
+  padding: 0.25rem 0.625rem;
+  border-radius: 50px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.risk-badge i.material-icons {
+  font-size: 0.8125rem;
+}
+
+.risk-badge--high {
+  background-color: #c4183c;
+  color: #fff;
+}
+
+.risk-badge--medium {
+  background-color: #ffb400;
+  color: #3d5170;
+}
+
+.risk-badge--low {
+  background-color: #17c671;
+  color: #fff;
+}
+
+.verified-report-card__name {
+  font-weight: 600;
+  color: #212b3d;
+}
+
+.verified-report-card__identifier {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+}
+
+.verified-report-card__identifier i.material-icons {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 991.98px) {
+  .search-hero__heading {
+    font-size: 2rem;
+  }
+
+  .search-hero__visual {
+    min-height: 18rem;
+    margin-top: 2rem;
+  }
+
+  .search-hero__visual-inner {
+    height: 18rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .search-hero {
+    padding: 2.5rem 0 2rem;
+  }
+
+  .search-hero__stat-card {
+    min-width: 7.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .search-hero__stat-value {
+    font-size: 1rem;
+  }
+}
+
+/* ===================================================================
+   My Reports Dashboard Panels (My Reports / Report Details / Timeline /
+   My Profile / Notifications / Help & Support)
+   =================================================================== */
+
+.panel-card {
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+.panel-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.panel-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1f2533;
+}
+
+.panel-card__number {
+  color: #8b93a7;
+  font-weight: 600;
+  margin-right: 0.125rem;
+}
+
+.panel-card__header-icon {
+  color: #b1b7c6;
+  font-size: 1.125rem;
+}
+
+.panel-card__body {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.panel-section-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1f2533;
+  margin-bottom: 0.75rem;
+}
+
+/* Filter tabs (My Reports panel) */
+.panel-tabs {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1.25rem 0.75rem;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.panel-tabs__item {
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #8b93a7;
+  cursor: pointer;
+}
+
+.panel-tabs__item--active {
+  color: #1f2533;
+  font-weight: 700;
+}
+
+/* Report mini cards */
+.report-mini-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  background: #f8f9fc;
+  border: 1px solid #edf1f7;
+  border-radius: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.report-mini-card:last-child {
+  margin-bottom: 0;
+}
+
+.report-mini-card--active {
+  border-color: #4c6ef5;
+  background: #eef1ff;
+}
+
+.report-mini-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.25rem;
+}
+
+.report-mini-card__number {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #1f2533;
+}
+
+.report-mini-card__portal {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+.report-mini-card__date {
+  font-size: 0.75rem;
+  color: #a2a8b8;
+  margin-top: 0.125rem;
+}
+
+/* Status badges */
+.panel-status-badge {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.75rem;
+  text-transform: capitalize;
+}
+
+.panel-status-badge--pending {
+  background: #fff1e0;
+  color: #e08a1e;
+}
+
+.panel-status-badge--approved {
+  background: #e3f7ea;
+  color: #23a35c;
+}
+
+.panel-status-badge--rejected {
+  background: #fde6e6;
+  color: #e34848;
+}
+
+/* Report details rows */
+.panel-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.375rem 0;
+  font-size: 0.8125rem;
+}
+
+.panel-detail-row__label {
+  color: #8b93a7;
+}
+
+.panel-detail-row__value {
+  color: #1f2533;
+  font-weight: 500;
+}
+
+/* Timeline stepper */
+.timeline-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-stepper__item {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 1.5rem;
+  padding-left: 0.125rem;
+}
+
+.timeline-stepper__item::before {
+  content: "";
+  position: absolute;
+  left: 0.4375rem;
+  top: 1rem;
+  bottom: -0.25rem;
+  width: 2px;
+  background: #e3e7ef;
+}
+
+.timeline-stepper__item:last-child::before {
+  display: none;
+}
+
+.timeline-stepper__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-stepper__dot {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid #d7dbe6;
+  background: #fff;
+  margin-top: 0.125rem;
+  z-index: 1;
+}
+
+.timeline-stepper__item--done .timeline-stepper__dot,
+.timeline-stepper__item--active .timeline-stepper__dot {
+  background: #23a35c;
+  border-color: #23a35c;
+}
+
+.timeline-stepper__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-stepper__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1f2533;
+}
+
+.timeline-stepper__item:not(.timeline-stepper__item--done):not(.timeline-stepper__item--active) .timeline-stepper__title {
+  color: #a2a8b8;
+  font-weight: 500;
+}
+
+.timeline-stepper__date {
+  font-size: 0.75rem;
+  color: #a2a8b8;
+  margin-top: 0.125rem;
+}
+
+/* My Profile panel */
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.profile-summary__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-summary__info {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-summary__name {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #1f2533;
+}
+
+.profile-summary__meta {
+  font-size: 0.75rem;
+  color: #8b93a7;
+}
+
+.panel-menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.panel-menu-list__item {
+  border-bottom: 1px solid #f3f4f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-menu-list__item:last-child {
+  border-bottom: none;
+}
+
+.panel-menu-list__link {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.75rem 0;
+  font-size: 0.8125rem;
+  color: #1f2533;
+  cursor: pointer;
+}
+
+.panel-menu-list__link--static {
+  cursor: default;
+  width: auto;
+  flex: 1;
+}
+
+.panel-menu-list__link--danger {
+  color: #e34848;
+}
+
+.panel-menu-list__item--toggle {
+  padding: 0.75rem 0;
+}
+
+.panel-menu-list__item--toggle .panel-menu-list__link--static {
+  padding: 0;
+}
+
+/* Toggle switch */
+.panel-toggle {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 1rem;
+  background: #d7dbe6;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.panel-toggle__knob {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s ease;
+}
+
+.panel-toggle--on {
+  background: #23a35c;
+}
+
+.panel-toggle--on .panel-toggle__knob {
+  left: 1.125rem;
+}
+
+/* Notifications panel */
+.notif-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notif-list__item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #f3f4f8;
+}
+
+.notif-list__item:last-child {
+  border-bottom: none;
+}
+
+.notif-icon {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notif-icon i {
+  font-size: 1rem;
+}
+
+.notif-icon--approved {
+  background: #e3f7ea;
+  color: #23a35c;
+}
+
+.notif-icon--review {
+  background: #e8f0fe;
+  color: #4c6ef5;
+}
+
+.notif-icon--submitted {
+  background: #eef1ff;
+  color: #6b7fe0;
+}
+
+.notif-icon--alert {
+  background: #fff1e0;
+  color: #e08a1e;
+}
+
+.notif-list__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.notif-list__text {
+  font-size: 0.8125rem;
+  color: #1f2533;
+  line-height: 1.3;
+}
+
+.notif-list__date {
+  font-size: 0.75rem;
+  color: #a2a8b8;
+  margin-top: 0.125rem;
+}
+
+/* Help & Support panel */
+.help-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.help-link-list__item {
+  border-bottom: 1px solid #f3f4f8;
+}
+
+.help-link-list__item:last-child {
+  border-bottom: none;
+}
+
+.help-link-list__button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: none;
+  padding: 0.75rem 0;
+  font-size: 0.8125rem;
+  color: #1f2533;
+  cursor: pointer;
+}
+
+.help-link-list__button i {
+  font-size: 1.125rem;
+  color: #b1b7c6;
+}
+
+.help-contact {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #edf1f7;
+}
+
+.help-contact__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #1f2533;
+  margin-bottom: 0.25rem;
+}
+
+.help-contact__value {
+  font-size: 0.8125rem;
+  color: #4c6ef5;
+}
+
+/* Responsive: on mobile, panels stack full-width and stay comfortably readable */
+@media (max-width: 575.98px) {
+  .panel-card__body {
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .panel-tabs {
+    padding: 0 1rem 0.625rem;
+    gap: 0.75rem;
+  }
+
+  .report-mini-card {
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+/* Standardized Nav Link Spacing for Consistent Active Borders */
+.header-navbar .nav-link {
+  color: #3d5170;
+  border: none;
+  padding: 1.125rem 0.85rem;
+  margin-right: 0;
+  line-height: 1;
+  border-radius: 0;
+  font-size: .9rem; /* Increased text size for better balance */
+  background: 0 0;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+}
+
+.header-navbar .nav-link .material-icons {
+  font-size: 1.2rem; /* Decreased icon size slightly */
+  margin-right: 0.35rem;
+  color: #818ea3; /* Faded/lighter color for icons */
+  transition: color 0.2s ease;
+}
+
+.header-navbar .nav-link:hover,
+.header-navbar .nav-link.active {
+  color: #007bff;
+}
+
+.header-navbar .nav-link:hover .material-icons,
+.header-navbar .nav-link.active .material-icons {
+  color: #007bff;
+}
+
+.header-navbar .nav-link.active {
+  border-bottom: 2px solid #007bff;
+}
+
+ul {
+  list-style-type: disc;
+}
+
+/* User Requested Table Header Styles */
+.table thead th {
+  color: #5A6169 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  font-size: 15px !important;
+  font-weight: bold !important;
+  letter-spacing: normal !important;
+  vertical-align: bottom !important;
+  padding: 12px !important;
+}
+
+.table tbody td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* Custom Soft Badges for Statuses */
+.badge-soft-warning {
+  color: rgb(255, 180, 0) !important;
+  background-color: rgba(255, 180, 0, 0.1) !important;
+}
+
+.badge-soft-info {
+  color: rgb(0, 123, 255) !important;
+  background-color: rgba(0, 123, 255, 0.1) !important;
+}
+
+.badge-soft-success {
+  color: rgb(23, 198, 113) !important;
+  background-color: rgba(23, 198, 113, 0.1) !important;
+}
+
+.badge-soft-danger {
+  color: rgb(255, 65, 105) !important;
+  background-color: rgba(255, 65, 105, 0.1) !important;
+}
+
+.badge-soft-light {
+  color: #818ea3 !important;
+  background-color: rgba(129, 142, 163, 0.1) !important;
+}
+
+/* Custom Input Border Styles */
+.form-control, .custom-select {
+  border-color: #007bff;
+}
+
+.was-validated .form-control:valid, .form-control.is-valid,
+.was-validated .custom-select:valid, .custom-select.is-valid {
+  border-color: #28a745 !important;
+}
+
+.was-validated .form-control:invalid, .form-control.is-invalid,
+.was-validated .custom-select:invalid, .custom-select.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Global Page Render Animations                                       */
+/* ------------------------------------------------------------------ */
+
+@keyframes pageSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Main content container animation */
+.main-content-container {
+  animation: pageSlideUp 0.4s ease-out;
+}
+
+/* Staggered card animations */
+.main-content-container .card {
+  animation: cardFadeIn 0.5s ease-out backwards;
+}
+
+.main-content-container .card:nth-child(1) { animation-delay: 0.05s; }
+.main-content-container .card:nth-child(2) { animation-delay: 0.12s; }
+.main-content-container .card:nth-child(3) { animation-delay: 0.19s; }
+.main-content-container .card:nth-child(4) { animation-delay: 0.26s; }
+.main-content-container .card:nth-child(5) { animation-delay: 0.33s; }
+
+/* Row-level staggered animation */
+.main-content-container > .row {
+  animation: pageSlideUp 0.45s ease-out backwards;
+}
+
+.main-content-container > .row:nth-child(1) { animation-delay: 0s; }
+.main-content-container > .row:nth-child(2) { animation-delay: 0.08s; }
+.main-content-container > .row:nth-child(3) { animation-delay: 0.16s; }
+.main-content-container > .row:nth-child(4) { animation-delay: 0.24s; }
+
+/* Page header title animation */
+.page-header {
+  animation: pageSlideUp 0.35s ease-out;
+}
+
+/* Button hover micro-animation */
+.btn {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Card hover lift effect */
+.card {
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Table row fade-in */
+@keyframes rowFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.table tbody tr {
+  animation: rowFadeIn 0.3s ease-out backwards;
+}
+
+.table tbody tr:nth-child(1) { animation-delay: 0.03s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.06s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.09s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.12s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.15s; }
+.table tbody tr:nth-child(6) { animation-delay: 0.18s; }
+.table tbody tr:nth-child(7) { animation-delay: 0.21s; }
+.table tbody tr:nth-child(8) { animation-delay: 0.24s; }
+.table tbody tr:nth-child(9) { animation-delay: 0.27s; }
+.table tbody tr:nth-child(10) { animation-delay: 0.30s; }
+
+/* ==========================================================================
+   Refactor: static inline styles migrated to classes (production cleanup).
+   Values copied 1:1 from the JSX they replace -- visual output is unchanged.
+   Genuinely dynamic values (computed per-render/per-item) remain inline.
+   ========================================================================== */
+
+/* ErrorBoundary.js */
+.error-boundary__fallback {
+  padding: 2rem;
+  text-align: center;
+  font-family: sans-serif;
+}
+
+/* Notifications.js / UserActions.js - shared navbar nav-item styling */
+.navbar-nav-item--bordered {
+  height: 100%;
+  padding: 0 10px;
+}
+
+/* Colors.js / ProgressBars.js (components-overview) */
+.colors-overview__label {
+  font-size: 16px;
+}
+
+.colors-overview__swatch {
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bars-overview__bar {
+  height: 5px;
+}
+
+/* CountryReports.js */
+.country-reports__map {
+  width: 100%;
+  height: 180px;
+}
+
+.country-reports__timespan-select {
+  max-width: 130px;
+}
+
+/* UsersByDevice.js (blog) */
+.users-by-device__canvas {
+  max-width: 100%;
+}
+
+.users-by-device__legend-item {
+  width: 50%;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.users-by-device__legend-item--hidden {
+  opacity: 0.4;
+}
+
+.users-by-device__swatch {
+  display: inline-block;
+  width: 20px;
+  height: 12px;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+.users-by-device__label {
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.users-by-device__label--hidden {
+  text-decoration: line-through;
+}
+
+/* MyReportsTable.js */
+.my-reports-table__icon-fiord-blue {
+  color: #3d5170;
+}
+
+.my-reports-table__title {
+  color: #3d5170;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.my-reports-table__subtitle {
+  font-size: 0.875rem;
+}
+
+.my-reports-table__status-select {
+  width: auto;
+  min-width: 150px;
+}
+
+.my-reports-table__cell-fiord-blue {
+  color: #868e96 !important;
+}
+
+.my-reports-table__portal-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+/* ReportDetailsPanel.js */
+.report-details-panel {
+  border-radius: 12px;
+}
+
+.report-details-panel__avatar {
+  width: 60px;
+  height: 60px;
+  font-size: 1.75rem;
+}
+
+.report-details-panel__copy-icon {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.report-details-panel__description {
+  font-size: 0.9rem;
+}
+
+.report-details-panel__detail-icon-wrap {
+  width: 40px;
+  height: 40px;
+}
+
+.report-details-panel__detail-icon {
+  font-size: 20px;
+}
+
+.report-details-panel__proof-thumb {
+  width: 100px;
+  height: 100px;
+  cursor: pointer;
+}
+
+.report-details-panel__proof-thumb-fallback {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+}
+
+.report-details-panel__proof-overlay {
+  background-color: rgba(100, 116, 139, 0.8);
+  font-size: 1.2rem;
+}
+
+.report-details-panel__proof-zoom {
+  bottom: 5px;
+  right: 5px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+}
+
+.report-details-panel__proof-zoom-icon {
+  font-size: 14px;
+}
+
+/* Divider between the Total Reports / Scam Date / Your Info columns.
+   Only applied at md+ so the columns don't show a stray left border
+   once they stack full-width on smaller screens. */
+@media (min-width: 768px) {
+  .report-details-panel .border-left-md {
+    border-left: 1px solid #e1e5eb;
+    padding-left: 1rem;
+  }
+}
+
+/* Tighter vertical rhythm for the "Your Info" column so the role and
+   phone number lines don't feel cramped against each other. */
+.report-details-panel__detail-icon-wrap {
+  flex-shrink: 0;
+}
+
+/* ReportRemarks.js -- compact remarks composer */
+.report-remarks__entry {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.report-remarks__entry:last-child {
+  border-bottom: none;
+}
+
+.report-remarks__composer .card-body {
+  padding: 0.625rem;
+}
+
+.report-remarks textarea.form-control,
+.report-remarks__textarea {
+  min-height: unset;
+  height: 44px;
+  max-height: 100px;
+  resize: vertical;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  padding: 0.4rem 0.625rem;
+}
+
+/* ==========================================================================
+   Text color update: plain page text using the vendor theme's dark
+   (#212529) color is switched to the app's fiord-blue brand text color
+   (#3d5170), matching headings/body copy elsewhere in the app.
+   Scoped to plain text elements only (dropdown items, .text-dark utility) --
+   NOT applied to button/badge/alert theme colors (.btn-warning, .btn-light,
+   .badge-dark, etc.), since those use #212529 for contrast against a
+   colored background and changing them would alter component appearance.
+   ========================================================================== */
+.dropdown-item {
+  color: #3d5170;
+}
+
+.text-dark {
+  color: #3d5170 !important;
+}
+
+/* ReportReviewPanel.js - proof image */
+.panel-proof-image {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* ReportTimelineCard.js */
+.report-timeline__connector {
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  bottom: -20px;
+  width: 2px;
+  border-left: 2px dashed #cbd5e1;
+  z-index: 0;
+}
+
+.report-timeline__card {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.report-timeline__icon-wrap {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.report-timeline__icon-wrap--outlined {
+  border: 1px solid #e2e8f0;
+}
+
+.report-timeline__icon {
+  font-size: 20px;
+}
+
+.report-timeline__pill {
+  background-color: #fff;
+}
+
+.report-timeline__pill--pending {
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+}
+
+.report-timeline__pill--done {
+  border: 1px solid #bbf7d0;
+  color: #16a34a;
+}
+
+.report-timeline__pill--current {
+  border: 1px solid #fef08a;
+  color: #ca8a04;
+}
+
+/* UserDetails.js (user-profile-lite) */
+.user-profile__cover {
+  background: linear-gradient(135deg, #007bff 0%, #0056d2 100%);
+  height: 120px;
+  border-top-left-radius: 0.625rem;
+  border-top-right-radius: 0.625rem;
+}
+
+.user-profile__avatar-wrap {
+  margin-top: -55px;
+}
+
+.user-profile__avatar {
+  border: 4px solid #fff;
+  background-color: #fff;
+  object-fit: cover;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto;
+}
+
+.user-profile__avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f1f5f9;
+  color: #007bff;
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.user-profile__file-input {
+  display: none;
+}
+
+.user-profile__action-icon {
+  font-size: 14px;
+  vertical-align: text-bottom;
+}
+
+/* NoRecordFound.js */
+.no-record-found__icon-wrap {
+  width: 8rem;
+  height: 8rem;
+}
+
+.no-record-found__icon {
+  font-size: 4rem;
+}
+
+/* ChangePassword.js */
+.change-password__note-highlight {
+  color: #b03a2e;
+}
+
+.change-password__form-label {
+  color: #3d5170;
+  display: block;
+  font-weight: bold;
+}
+
+.change-password__confirm-label {
+  font-weight: bold;
+  color: #3d5170;
+  display: inline;
+}
+
+.change-password__illustration {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* ReportDetailsPage.js */
+.report-details-page__status-badge {
+  background-color: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #ffedd5;
+}
+
+.report-details-page__status-icon {
+  font-size: 16px;
+}
+
+.report-details-page__help-icon-wrap {
+  width: 40px;
+  height: 40px;
+}
+
+/* ==========================================================================
+   ValidatedField — reusable validation feedback system
+   Colours: #dc3545 (red/invalid) and #28a745 (green/valid) — same values
+   already established above in the .was-validated override block.
+   ========================================================================== */
+
+/* ── Feedback row (icon + message) ───────────────────────────────────── */
+.vf-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  min-height: 1.1rem; /* prevent layout shift when message appears */
+}
+
+.vf-feedback--invalid {
+  color: #dc3545;
+}
+
+.vf-feedback--valid {
+  color: #28a745;
+}
+
+.vf-feedback__icon {
+  font-size: 0.9rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.vf-feedback__text {
+  /* Inherits colour from .vf-feedback--invalid / --valid */
+}
+
+/* ── react-select custom wrapper — mimics Bootstrap's .is-invalid/.is-valid
+      border behaviour that shards-react applies automatically to FormInput   */
+.vf-select--invalid > div:first-child {   /* targets the react-select control div */
+  border-color: #dc3545 !important;
+  box-shadow: none !important;
+}
+
+.vf-select--valid > div:first-child {
+  border-color: #28a745 !important;
+  box-shadow: none !important;
+}
+
+/* ── InputGroup inside a ValidatedField: target the inner FormInput ────
+      InputGroup wraps FormInput in its own div, so .is-invalid border must
+      be applied through the Bootstrap cascade. The shards-react valid/invalid
+      props still emit the CSS class on the <input>; we just need to ensure
+      the adjacent InputGroupAddon border follows suit.                    */
+.input-group .form-control.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+.input-group .form-control.is-valid {
+  border-color: #28a745 !important;
+}
+
+/* InputGroupText (prefix/suffix) should pick up the same border colour  */
+.input-group .form-control.is-invalid ~ .input-group-append .input-group-text,
+.input-group .form-control.is-invalid + .input-group-append .input-group-text {
+  border-color: #dc3545 !important;
+}
+
+.input-group .form-control.is-valid ~ .input-group-append .input-group-text,
+.input-group .form-control.is-valid + .input-group-append .input-group-text {
+  border-color: #28a745 !important;
+}
+
+/* ==========================================================================
+   SidebarNavItem.js (admin) — collapsible parent items ("Reports") and
+   their sub-items ("All Reports" / "Add New" / "Type of Incident").
+   User-side sidebar does not exist (DefaultLayout has no MainSidebar), so
+   these rules only ever apply to the admin sidebar.
+   ========================================================================== */
+
+.sidebar-nav-item__chevron {
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #a3aab8;
+  transition: transform 0.15s ease-in-out;
+}
+
+.sidebar-nav-item--open > .nav-link {
+  color: #3d72fe;
+}
+
+.sidebar-nav-item--open .sidebar-nav-item__chevron {
+  color: #3d72fe;
+}
+
+.sidebar-nav-item__sub-list {
+  background-color: #f5f6f8;
+}
+
+.sidebar-nav-item--open {
+  /* Prevent the parent wrapper from getting a full-height blue line when hovering a sub-item */
+  box-shadow: none !important;
+}
+
+.sidebar-nav-item--open > .nav-link:hover,
+.sidebar-nav-item--open > .nav-link[aria-expanded="true"] {
+  /* Restore the blue line ONLY to the parent's actual link area, not the whole wrapper */
+  box-shadow: inset 0.1875rem 0 0 #007bff !important;
+}
+
+.sidebar-nav-item--sub .sidebar-nav-link--sub {
+  width: 90%;
+  margin-left: 8%;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-left: 3.25rem;
+  font-size: 0.85rem;
+  color: #6c7686;
+  box-shadow: none !important;
+}
+
+.sidebar-nav-item--sub {
+  /* Remove stacked bottom borders from sub-items and any box-shadows */
+  box-shadow: none !important;
+  border-bottom: none !important;
+}
+
+.sidebar-nav-item--sub .sidebar-nav-link--sub:hover,
+.sidebar-nav-item--sub .sidebar-nav-link--sub.active {
+  color: #3d72fe !important;
+  background-color: #eaf1ff !important;
+  box-shadow: inset 0.1875rem 0 0 #007bff !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar bottom account section (Profile / Logout)                  */
+/* ------------------------------------------------------------------ */
+
+.sidebar-account-section {
+  padding-bottom: 0.5rem;
+}
+
+.sidebar-account-section .nav-link.text-danger:hover {
+  background-color: #fdecea;
+}
+
+/* IncidentTypesTable.js */
+.incident-types__status-badge {
+  cursor: pointer;
+}
+
+/* UploadField component */
+.upload-field-dropzone {
+  cursor: pointer;
+  min-height: 56px;
+  gap: 0.5rem;
+}
+.upload-field-dropzone:hover {
+  background-color: #f1f3f5 !important;
+}
+.upload-field-icon {
+  font-size: 1rem;
+}
+.upload-field-badge {
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+}
+.upload-field-input-hidden {
+  display: none;
+}
