@@ -3,12 +3,15 @@ const ApiResponse = require("../utils/ApiResponse");
 const authService = require("../services/authService");
 const { verifyToken } = require("../services/tokenService");
 
+// Works in BOTH production (Vercel→Render) and local development
+const isProd = process.env.NODE_ENV === "production";
+
 const setTokenCookie = (res, token) => {
   res.cookie("token", token, {
     httpOnly: true,
-    secure: true,
-    sameSite: "none",
-    maxAge: 24 * 60 * 60 * 1000, // 1 day
+    secure: isProd, // true in prod (HTTPS), false on localhost
+    sameSite: isProd ? "none" : "lax", // "none" for cross-origin prod, "lax" for localhost
+    maxAge: 24 * 60 * 60 * 1000,
   });
 };
 
@@ -84,12 +87,12 @@ const changePassword = asyncHandler(async (req, res) => {
 //   res.status(200).json(new ApiResponse(200, null, "Logout successful"));
 // });
 
-// ✅ UPDATED:
 const logout = asyncHandler(async (req, res) => {
+  const isProd = process.env.NODE_ENV === "production";
   res.clearCookie("token", {
     httpOnly: true,
-    secure: true,
-    sameSite: "none",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
   });
   res.status(200).json(new ApiResponse(200, null, "Logout successful"));
 });
