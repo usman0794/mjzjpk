@@ -1,5 +1,10 @@
 import React, { useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import routes from "@/routes";
@@ -24,7 +29,7 @@ import "@/assets/styles/custom-layout.css";
 // render would build a brand-new HOC class on every render, which forces
 // React to unmount + remount the whole tree on every route change instead
 // of just updating it.
-const trackedRoutes = routes.map(route => {
+const trackedRoutes = routes.map((route) => {
   const Guard = route.guard || React.Fragment;
   return {
     ...route,
@@ -45,14 +50,24 @@ const RouteElement = ({ Tracked }) => {
 
 export default () => {
   const dispatch = useDispatch();
-  const isInitialized = useSelector(state => state.auth.isInitialized);
+  const isInitialized = useSelector((state) => state.auth.isInitialized);
 
   useEffect(() => {
     dispatch(initAuth());
   }, [dispatch]);
 
   if (!isInitialized) {
-    return null; // Or a loading spinner
+    return (
+      <div
+        style={{
+          padding: 40,
+          color: "red",
+          fontSize: 30,
+        }}
+      >
+        Initializing...
+      </div>
+    );
   }
 
   return (
@@ -60,12 +75,16 @@ export default () => {
       basename={config.BASENAME}
       future={{
         v7_startTransition: true,
-        v7_relativeSplatPath: true
+        v7_relativeSplatPath: true,
       }}
     >
       <Routes>
         {trackedRoutes.map((route, index) => (
-          <Route key={index} path={route.path} element={<RouteElement Tracked={route.Tracked} />} />
+          <Route
+            key={index}
+            path={route.path}
+            element={<RouteElement Tracked={route.Tracked} />}
+          />
         ))}
       </Routes>
     </Router>
